@@ -901,6 +901,13 @@ const SUPA_URL = 'https://yhrtxukigwjejdtjgzwn.supabase.co';
 const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlocnR4dWtpZ3dqZWpkdGpnenduIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI3NzczMDQsImV4cCI6MjEwODM1MzMwNH0.4lUWEiN9V-TWk3PI5OgxtQNy5JgoeyU9UNyR1nFLUl8';
 const db = supabase.createClient(SUPA_URL, SUPA_KEY);
 
+// ── Keepalive: acorda o banco ao abrir o app e mantém ativo a cada 4 min ──
+async function keepalive() {
+  try { await db.from('clientes').select('id').limit(1); } catch(e) {}
+}
+keepalive();
+setInterval(keepalive, 4 * 60 * 1000); // ping a cada 4 minutos
+
 // ── State ──────────────────────────────────────────────────────────────────
 let currentDept = null;
 let currentStep = 1;
