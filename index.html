@@ -1643,10 +1643,31 @@ async function openHistorico() {
 
 async function carregarHistorico() {
   const container = document.getElementById('historico-lista');
-  container.innerHTML = '<div style="text-align:center;padding:40px;color:var(--muted)">Carregando…</div>';
-  try {
-    // Busca clientes com os depts já salvos
-    const { data, error } = await db.from('clientes')
+  // Tenta até 4x com espera crescente (banco pode estar acordando)
+  for (let tentativa = 1; tentativa <= 4; tentativa++) {
+    if (tentativa === 1) {
+      container.innerHTML = '<div style="text-align:center;padding:40px;color:var(--muted)">Conectando ao banco de dados…</div>';
+    } else {
+      container.innerHTML = `<div style="text-align:center;padding:40px;color:var(--muted)">Aguardando conexão… (tentativa ${tentativa}/4)</div>`;
+      await new Promise(r => setTimeout(r, tentativa * 5000));
+    }
+    try {
+      await _carregarHistoricoInterno(container);
+      return; // sucesso — sai do loop
+    } catch(e) {
+      if (tentativa === 4) {
+        container.innerHTML = `<div style="text-align:center;padding:40px;color:#DC2626;font-size:14px">
+          Não foi possível conectar.<br>
+          <button onclick="carregarHistorico()" style="margin-top:12px;background:var(--accent);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-size:13px;font-weight:600;cursor:pointer">Tentar novamente</button>
+        </div>`;
+      }
+    }
+  }
+}
+
+async function _carregarHistoricoInterno(container) {
+  // Busca clientes com os depts já salvos
+  const { data, error } = await db.from('clientes')
       .select('id,razao_social,cnpj,regime_tributario,atualizado_em,criado_em')
       .order('atualizado_em', { ascending: false, nullsFirst: false })
       .limit(100);
@@ -1665,7 +1686,7 @@ async function carregarHistorico() {
       deptMap[d.cliente_id][d.departamento] = d.concluido;
     });
 
-    container.innerHTML = data.map(r => {
+    container.innerHTML = (data||[]).map(r => {
       const ts = r.atualizado_em || r.criado_em;
       const dt = new Date(ts).toLocaleDateString('pt-BR');
       const hr = new Date(ts).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
@@ -1691,7 +1712,7 @@ async function carregarHistorico() {
       </div>`;
     }).join('');
   } catch(e) {
-    container.innerHTML = `<div style="text-align:center;padding:40px;color:#DC2626">Erro ao carregar: ${e.message}</div>`;
+    throw e; // propaga para o loop de tentativas
   }
 }
 
