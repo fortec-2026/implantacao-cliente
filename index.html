@@ -28,8 +28,34 @@
     --radius: 14px;
     --radius-sm: 8px;
   }
+  .light {
+    --bg: #f4f5f9;
+    --surface: #ffffff;
+    --surface2: #eef0f6;
+    --border: #d4d8e8;
+    --accent: #6c63ff;
+    --accent2: #7c3aed;
+    --text: #1a1d27;
+    --text2: #6b7280;
+    --success: #059669;
+    --warn: #d97706;
+    --danger: #dc2626;
+    --fiscal: #6c63ff;
+    --contabil: #059669;
+    --pessoal: #d97706;
+    --societario: #dc2626;
+  }
+  /* Botão de tema */
+  .btn-theme {
+    margin-left: auto; background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 20px; padding: 6px 12px; cursor: pointer; font-size: 18px;
+    color: var(--text2); display: flex; align-items: center; gap: 6px;
+    transition: background .2s; flex-shrink: 0;
+  }
+  .btn-theme:hover { background: var(--border); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+  html { background: var(--bg); color: var(--text); transition: background .3s, color .3s; }
+  body { height: 100%; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
 
   /* ── TELA ── */
   .screen { display: none; min-height: 100vh; flex-direction: column; }
@@ -55,7 +81,7 @@
   }
   .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
   .field textarea { resize: vertical; min-height: 70px; }
-  .field select option { background: var(--surface2); }
+  .field select option { background: var(--surface2); color: var(--text); }
   .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .field-hint { font-size: 11px; color: var(--text2); margin-top: 4px; }
   .field-hint.ok { color: var(--success); }
@@ -226,6 +252,7 @@
         <div class="home-title">Fortec Contábil</div>
         <div class="home-sub">Implantação de Cliente</div>
       </div>
+      <button class="btn-theme" onclick="toggleTheme()" id="btn-theme" title="Alternar tema">🌙</button>
     </div>
 
     <!-- Identificação -->
@@ -1120,6 +1147,29 @@ async function excluirCliente(id) {
   toast('✓ Cliente excluído', 'ok');
   carregarHistorico();
 }
+
+// ══════════════════════════════════════════════
+//  TEMA CLARO / ESCURO
+// ══════════════════════════════════════════════
+function toggleTheme() {
+  const isLight = document.documentElement.classList.toggle('light');
+  document.getElementById('btn-theme').textContent = isLight ? '☀️' : '🌙';
+  try { localStorage.setItem('tema', isLight ? 'light' : 'dark'); } catch(e) {}
+}
+
+// Restaurar tema salvo
+(function() {
+  try {
+    if (localStorage.getItem('tema') === 'light') {
+      document.documentElement.classList.add('light');
+      // botão atualizado após DOM carregar
+      window.addEventListener('DOMContentLoaded', () => {
+        const btn = document.getElementById('btn-theme');
+        if (btn) btn.textContent = '☀️';
+      });
+    }
+  } catch(e) {}
+})();
 
 // ══════════════════════════════════════════════
 //  INIT
