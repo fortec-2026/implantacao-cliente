@@ -1,4 +1,4 @@
-<!-- v20261207-1140 -->
+<!-- v20261207-1500 -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -1212,11 +1212,11 @@ async function fetchCNPJGrupo(digits, nomeInput, statusEl, cnpjInput) {
   try {
     const r = await fetch(`https://brasilapi.com.br/api/cnpj/v1/${digits}`);
     if (r.ok) { const d = await r.json(); if (d?.razao_social) razao = d.razao_social; }
-  } catch {
+  } catch(e) {
     try {
       const r2 = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent('https://brasilapi.com.br/api/cnpj/v1/'+digits)}`);
       if (r2.ok) { const w = await r2.json(); const d = JSON.parse(w.contents); if (d?.razao_social) razao = d.razao_social; }
-    } catch {}
+    } catch(e) {}
   }
   if (razao) {
     nomeInput.value = razao;
@@ -1254,11 +1254,11 @@ async function fetchCNPJ(digits) {
   try {
     const r = await fetch(`https://brasilapi.com.br/api/cnpj/v1/${digits}`);
     if (r.ok) { const d = await r.json(); if (d?.razao_social) res = { razao: d.razao_social, cnae: (d.cnae_fiscal_descricao||'').toLowerCase() }; }
-  } catch {
+  } catch(e) {
     try {
       const r2 = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent('https://brasilapi.com.br/api/cnpj/v1/'+digits)}`);
       if (r2.ok) { const w = await r2.json(); const d = JSON.parse(w.contents); if (d?.razao_social) res = { razao: d.razao_social, cnae: (d.cnae_fiscal_descricao||'').toLowerCase() }; }
-    } catch {}
+    } catch(e) {}
   }
   cnpjSpinner.style.display = 'none';
   if (res?.razao) {
