@@ -235,6 +235,9 @@
   /* Regime tag */
   .regime-tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; background: rgba(108,99,255,.15); color: var(--accent2); margin-top: 4px; }
 
+  /* Info note */
+  .info-note { background: var(--surface2); border-left: 3px solid var(--accent); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 10px 12px; font-size: 13px; color: var(--text2); margin-bottom: 4px; }
+
   /* Scrollbar */
   ::-webkit-scrollbar { width: 4px; height: 4px; }
   ::-webkit-scrollbar-track { background: transparent; }
@@ -389,59 +392,340 @@
 </div>
 
 <!-- ══════════════════ DEPT TELAS ══════════════════ -->
+
+<!-- FISCAL -->
 <div class="screen" id="screen-fiscal">
   <div class="dept-topbar">
     <button class="btn-back" onclick="goHome()">←</button>
     <div class="dept-topbar-name" style="color:var(--fiscal)">📋 Fiscal</div>
-    <div class="dept-topbar-steps" id="steps-label-fiscal"></div>
   </div>
-  <div class="dept-body" id="body-fiscal"></div>
-  <div class="dept-nav">
-    <button class="btn-secondary" id="btn-prev-fiscal" onclick="prevStep('fiscal')">← Anterior</button>
-    <button class="btn-secondary" id="btn-next-fiscal" onclick="nextStep('fiscal')">Próximo →</button>
-    <button class="btn-concluir" id="btn-done-fiscal" onclick="concluirDept('fiscal')" style="display:none">✓ Concluir</button>
+  <div class="dept-body">
+    <div class="card">
+      <div class="card-title">Documentação</div>
+      <div class="info-note">⏱ Prazo de envio mensal: até o 5º dia útil de cada mês.</div>
+      <div class="checklist" style="margin-top:14px">
+        <div class="check-item" data-dept="fiscal" data-key="xml-entrada" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>XML das NF de Entrada / Compras</strong><br><span style="font-size:12px;color:var(--text2)">Para empresas com sistema de captura automática</span></div>
+        </div>
+        <div class="check-item" data-dept="fiscal" data-key="sieg" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>Não possui sistema de captura — Cadastrar no SIEG</strong><br><span style="font-size:12px;color:var(--text2)">Marque se a empresa não tem captura automática de XML</span></div>
+        </div>
+        <div class="check-item" data-dept="fiscal" data-key="xml-emissoes" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>XML das emissões de NF-e / CT-e</strong><br><span style="font-size:12px;color:var(--text2)">Identificar CT-es com exportação</span></div>
+        </div>
+        <div class="check-item" data-dept="fiscal" data-key="xml-ativo" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>XML de ativo imobilizado — veículos, máquinas e equipamentos</strong><br><span style="font-size:12px;color:var(--text2)">Ativos com até 4 anos de aquisição</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Controles Operacionais</div>
+      <div class="checklist">
+        <div class="check-item" data-dept="fiscal" data-key="planilha-compras" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>Planilha de Classificação das Compras</strong><br><span style="font-size:12px;color:var(--text2)">Custo, revenda, matéria-prima, despesa administrativa, outros</span></div>
+        </div>
+        <div class="check-item" data-dept="fiscal" data-key="fretes" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>Relatório de Fretes de Terceiros</strong><br><span style="font-size:12px;color:var(--text2)">Subcontratados — conforme planilha padrão do escritório</span></div>
+        </div>
+        <div class="check-item" data-dept="fiscal" data-key="servicos-tomados" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>Serviços Tomados — XML e/ou PDF</strong><br><span style="font-size:12px;color:var(--text2)">Pedágios, locações, seguro, energia elétrica e equivalentes</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Responsável e Prazo</div>
+      <div class="field">
+        <label>Responsável</label>
+        <input type="text" id="fiscal-responsavel" placeholder="Nome do colaborador">
+      </div>
+      <div class="field">
+        <label>Prazo de conclusão</label>
+        <input type="date" id="fiscal-prazo">
+      </div>
+      <div class="field">
+        <label>Observações / Pendências</label>
+        <textarea id="fiscal-obs" placeholder="Anotações, pendências, particularidades..."></textarea>
+      </div>
+    </div>
+    <div style="padding:0 0 16px">
+      <button class="btn-concluir" style="width:100%" onclick="concluirDept('fiscal')">✓ Concluir Fiscal</button>
+    </div>
   </div>
 </div>
 
+<!-- CONTÁBIL -->
 <div class="screen" id="screen-contabil">
   <div class="dept-topbar">
     <button class="btn-back" onclick="goHome()">←</button>
     <div class="dept-topbar-name" style="color:var(--contabil)">📊 Contábil</div>
-    <div class="dept-topbar-steps" id="steps-label-contabil"></div>
   </div>
-  <div class="dept-body" id="body-contabil"></div>
-  <div class="dept-nav">
-    <button class="btn-secondary" id="btn-prev-contabil" onclick="prevStep('contabil')">← Anterior</button>
-    <button class="btn-secondary" id="btn-next-contabil" onclick="nextStep('contabil')">Próximo →</button>
-    <button class="btn-concluir" id="btn-done-contabil" onclick="concluirDept('contabil')" style="display:none">✓ Concluir</button>
+  <div class="dept-body">
+    <div class="card">
+      <div class="card-title">Financiamentos e Obrigações</div>
+      <div class="checklist">
+        <div class="check-item" data-dept="contabil" data-key="emprestimos" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>Empréstimos</strong><br><span style="font-size:12px;color:var(--text2)">Contratos e saldo devedor</span></div>
+        </div>
+        <div class="check-item" data-dept="contabil" data-key="financiamentos" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>Financiamentos</strong><br><span style="font-size:12px;color:var(--text2)">Veículos, imóveis, equipamentos</span></div>
+        </div>
+        <div class="check-item" data-dept="contabil" data-key="consorcios" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>Consórcios</strong><br><span style="font-size:12px;color:var(--text2)">Ativos ou contemplados</span></div>
+        </div>
+        <div class="check-item" data-dept="contabil" data-key="parcelamentos" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>Parcelamentos fiscais</strong><br><span style="font-size:12px;color:var(--text2)">REFIS, PERT, Simples em atraso, outros</span></div>
+        </div>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label>Descrição / Detalhes</label>
+        <textarea id="contabil-obrigacoes-desc" placeholder="Descreva os compromissos, valores aproximados, vencimentos..."></textarea>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Financeiro</div>
+      <div class="field-row">
+        <div class="field">
+          <label>Bancos utilizados</label>
+          <input type="text" id="contabil-bancos" placeholder="Itaú, Bradesco, Sicoob...">
+        </div>
+        <div class="field">
+          <label>Faturamento médio mensal</label>
+          <input type="text" id="contabil-faturamento" placeholder="R$ 0,00">
+        </div>
+      </div>
+      <div class="field">
+        <label>Controle financeiro</label>
+        <input type="text" id="contabil-controle" placeholder="Planilha, sistema, manual...">
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Imobilizado</div>
+      <div class="field-row">
+        <div class="field">
+          <label>Veículos</label>
+          <textarea id="contabil-veiculos" placeholder="Modelo, ano, placa..." style="min-height:60px"></textarea>
+        </div>
+        <div class="field">
+          <label>Terrenos</label>
+          <textarea id="contabil-terrenos" placeholder="Localização, valor..." style="min-height:60px"></textarea>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Máquinas e Equipamentos</label>
+          <textarea id="contabil-maquinas" placeholder="Descreva..." style="min-height:60px"></textarea>
+        </div>
+        <div class="field">
+          <label>Imóveis</label>
+          <textarea id="contabil-imoveis" placeholder="Endereço, área..." style="min-height:60px"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Responsável e Prazo</div>
+      <div class="field">
+        <label>Responsável</label>
+        <input type="text" id="contabil-responsavel" placeholder="Nome do colaborador">
+      </div>
+      <div class="field">
+        <label>Prazo de conclusão</label>
+        <input type="date" id="contabil-prazo">
+      </div>
+      <div class="field">
+        <label>Observações / Pendências</label>
+        <textarea id="contabil-obs" placeholder="Anotações, pendências, particularidades..."></textarea>
+      </div>
+    </div>
+    <div style="padding:0 0 16px">
+      <button class="btn-concluir" style="width:100%" onclick="concluirDept('contabil')">✓ Concluir Contábil</button>
+    </div>
   </div>
 </div>
 
+<!-- PESSOAL -->
 <div class="screen" id="screen-pessoal">
   <div class="dept-topbar">
     <button class="btn-back" onclick="goHome()">←</button>
     <div class="dept-topbar-name" style="color:var(--pessoal)">👥 Pessoal</div>
-    <div class="dept-topbar-steps" id="steps-label-pessoal"></div>
   </div>
-  <div class="dept-body" id="body-pessoal"></div>
-  <div class="dept-nav">
-    <button class="btn-secondary" id="btn-prev-pessoal" onclick="prevStep('pessoal')">← Anterior</button>
-    <button class="btn-secondary" id="btn-next-pessoal" onclick="nextStep('pessoal')">Próximo →</button>
-    <button class="btn-concluir" id="btn-done-pessoal" onclick="concluirDept('pessoal')" style="display:none">✓ Concluir</button>
+  <div class="dept-body">
+    <div class="card">
+      <div class="card-title">Vínculos Existentes</div>
+      <div class="checklist">
+        <div class="check-item" data-dept="pessoal" data-key="funcionarios-clt" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>Funcionários CLT</strong><br><span style="font-size:12px;color:var(--text2)">Empregados com carteira assinada</span></div>
+        </div>
+        <div class="check-item" data-dept="pessoal" data-key="pro-labore" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>Pró-Labore dos Sócios</strong><br><span style="font-size:12px;color:var(--text2)">Retirada definida dos sócios administradores</span></div>
+        </div>
+        <div class="check-item" data-dept="pessoal" data-key="estagiarios" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>Estagiários</strong><br><span style="font-size:12px;color:var(--text2)">Contratos de estágio vigentes</span></div>
+        </div>
+        <div class="check-item" data-dept="pessoal" data-key="autonomos" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>Autônomos / RPA</strong><br><span style="font-size:12px;color:var(--text2)">Prestadores de serviço sem vínculo empregatício</span></div>
+        </div>
+      </div>
+      <div class="field-row" style="margin-top:14px">
+        <div class="field">
+          <label>Qtd. funcionários CLT</label>
+          <input type="text" id="pessoal-qtd-func" placeholder="0" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label>Qtd. sócios com pró-labore</label>
+          <input type="text" id="pessoal-qtd-socios" placeholder="0" inputmode="numeric">
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Sistemas e Controles</div>
+      <div class="checklist">
+        <div class="check-item" data-dept="pessoal" data-key="esocial" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>eSocial já configurado</strong><br><span style="font-size:12px;color:var(--text2)">Eventos já sendo transmitidos</span></div>
+        </div>
+        <div class="check-item" data-dept="pessoal" data-key="ponto" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>Sistema de ponto eletrônico</strong><br><span style="font-size:12px;color:var(--text2)">REP ou software de controle de jornada</span></div>
+        </div>
+        <div class="check-item" data-dept="pessoal" data-key="convencao" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>Convenção coletiva identificada</strong><br><span style="font-size:12px;color:var(--text2)">Sindicato da categoria dos funcionários</span></div>
+        </div>
+        <div class="check-item" data-dept="pessoal" data-key="folha-anterior" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>Folha do mês anterior recebida</strong><br><span style="font-size:12px;color:var(--text2)">Para conferência de saldos e FGTS</span></div>
+        </div>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label>Sindicato / Convenção coletiva</label>
+        <input type="text" id="pessoal-sindicato" placeholder="Nome do sindicato...">
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Responsável e Prazo</div>
+      <div class="field">
+        <label>Responsável</label>
+        <input type="text" id="pessoal-responsavel" placeholder="Nome do colaborador">
+      </div>
+      <div class="field">
+        <label>Prazo de conclusão</label>
+        <input type="date" id="pessoal-prazo">
+      </div>
+      <div class="field">
+        <label>Observações / Pendências</label>
+        <textarea id="pessoal-obs" placeholder="Benefícios, particularidades da folha, adicionais..."></textarea>
+      </div>
+    </div>
+    <div style="padding:0 0 16px">
+      <button class="btn-concluir" style="width:100%" onclick="concluirDept('pessoal')">✓ Concluir Pessoal</button>
+    </div>
   </div>
 </div>
 
+<!-- SOCIETÁRIO -->
 <div class="screen" id="screen-societario">
   <div class="dept-topbar">
     <button class="btn-back" onclick="goHome()">←</button>
     <div class="dept-topbar-name" style="color:var(--societario)">🏢 Societário</div>
-    <div class="dept-topbar-steps" id="steps-label-societario"></div>
   </div>
-  <div class="dept-body" id="body-societario"></div>
-  <div class="dept-nav">
-    <button class="btn-secondary" id="btn-prev-societario" onclick="prevStep('societario')">← Anterior</button>
-    <button class="btn-secondary" id="btn-next-societario" onclick="nextStep('societario')">Próximo →</button>
-    <button class="btn-concluir" id="btn-done-societario" onclick="concluirDept('societario')" style="display:none">✓ Concluir</button>
+  <div class="dept-body">
+    <div class="card">
+      <div class="card-title">Acessos e Sistemas</div>
+      <div class="checklist">
+        <div class="check-item" data-dept="societario" data-key="cert-digital" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>Certificado Digital da Empresa</strong><br><span style="font-size:12px;color:var(--text2)">Arquivo (A1), Token ou Cartão + senha</span></div>
+        </div>
+        <div class="check-item" data-dept="societario" data-key="prefeitura" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>Usuário e senha da Prefeitura</strong><br><span style="font-size:12px;color:var(--text2)">Acesso para emissão e consulta de NFS-e</span></div>
+        </div>
+        <div class="check-item" data-dept="societario" data-key="sefaz" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>Usuário e senha do Estado (SEFAZ)</strong><br><span style="font-size:12px;color:var(--text2)">Acesso ao portal estadual</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Documentos Societários</div>
+      <div class="checklist">
+        <div class="check-item" data-dept="societario" data-key="cartao-cnpj" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>Cartão CNPJ</strong><br><span style="font-size:12px;color:var(--text2)">Comprovante de inscrição no CNPJ</span></div>
+        </div>
+        <div class="check-item" data-dept="societario" data-key="contrato-social" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>Contrato Social</strong><br><span style="font-size:12px;color:var(--text2)">Última versão consolidada</span></div>
+        </div>
+        <div class="check-item" data-dept="societario" data-key="alteracoes" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>Alterações Contratuais</strong><br><span style="font-size:12px;color:var(--text2)">Todas as alterações posteriores ao contrato original</span></div>
+        </div>
+        <div class="check-item" data-dept="societario" data-key="docs-socios" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>Documentos dos Sócios</strong><br><span style="font-size:12px;color:var(--text2)">RG, CPF e comprovante de residência</span></div>
+        </div>
+        <div class="check-item" data-dept="societario" data-key="iptu" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>IPTU</strong><br><span style="font-size:12px;color:var(--text2)">Do imóvel onde a empresa está instalada</span></div>
+        </div>
+        <div class="check-item" data-dept="societario" data-key="alvara" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>Alvará de Funcionamento</strong><br><span style="font-size:12px;color:var(--text2)">Licença de funcionamento municipal</span></div>
+        </div>
+        <div class="check-item" data-dept="societario" data-key="avcb" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>AVCB</strong><br><span style="font-size:12px;color:var(--text2)">Auto de Vistoria do Corpo de Bombeiros</span></div>
+        </div>
+        <div class="check-item" data-dept="societario" data-key="clcb" onclick="toggleCheckEl(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>CLCB</strong><br><span style="font-size:12px;color:var(--text2)">Certificado de Licença do Corpo de Bombeiros</span></div>
+        </div>
+      </div>
+      <div class="field-row" style="margin-top:14px">
+        <div class="field">
+          <label>NIRE</label>
+          <input type="text" id="societario-nire" placeholder="Nº de registro na Junta">
+        </div>
+        <div class="field">
+          <label>Data de abertura</label>
+          <input type="date" id="societario-data-abertura">
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Responsável e Prazo</div>
+      <div class="field">
+        <label>Responsável</label>
+        <input type="text" id="societario-responsavel" placeholder="Nome do colaborador">
+      </div>
+      <div class="field">
+        <label>Prazo de conclusão</label>
+        <input type="date" id="societario-prazo">
+      </div>
+      <div class="field">
+        <label>Observações / Pendências</label>
+        <textarea id="societario-obs" placeholder="Anotações, pendências, particularidades..."></textarea>
+      </div>
+    </div>
+    <div style="padding:0 0 16px">
+      <button class="btn-concluir" style="width:100%" onclick="concluirDept('societario')">✓ Concluir Societário</button>
+    </div>
   </div>
 </div>
 
@@ -483,166 +767,14 @@ async function keepalive() {
 keepalive();
 setInterval(keepalive, 4 * 60 * 1000);
 
-// ══════════════════════════════════════════════
-//  DADOS DAS ETAPAS
-// ══════════════════════════════════════════════
-const STEPS = {
-  fiscal: [
-    {
-      title: '📄 Documentos Iniciais',
-      checks: [
-        'Contrato Social / Requerimento do Empresário',
-        'Cartão CNPJ atualizado',
-        'Inscrição Estadual (IE)',
-        'Inscrição Municipal (IM / Alvará)',
-        'Certidão Negativa de Débitos (CND Federal)',
-      ]
-    },
-    {
-      title: '🏛️ Obrigações Acessórias',
-      checks: [
-        'Levantamento das obrigações acessórias estaduais',
-        'Levantamento das obrigações municipais (ISS)',
-        'Verificação de apuração anterior (saldo credor, etc.)',
-        'Agenda fiscal do mês definida',
-      ]
-    },
-    {
-      title: '🔐 Acessos e Sistemas',
-      checks: [
-        'Acesso ao e-CAC habilitado (procuração / certificado)',
-        'Acesso ao portal estadual (SEFAZ)',
-        'NF-e / NFS-e — série e numeração levantadas',
-        'Emissor de NF definido e configurado',
-        'Senha do certificado digital coletada',
-      ]
-    },
-    {
-      title: '⚙️ Configuração no Sistema',
-      checks: [
-        'Empresa cadastrada no sistema contábil',
-        'Regime tributário configurado',
-        'Plano de contas adequado ao ramo',
-        'CSTs / CFOPs padrão configurados',
-        'Teste de emissão de NF realizado',
-      ]
-    },
-    {
-      title: '✅ Responsável e Prazo',
-      isMeta: true,
-    }
-  ],
-  contabil: [
-    {
-      title: '📂 Documentação Inicial',
-      checks: [
-        'Balancete de abertura ou saldo inicial coletado',
-        'Extrato bancário do primeiro mês',
-        'Notas fiscais de entrada e saída do primeiro período',
-        'Folha de pagamento (se houver funcionários)',
-        'Contratos de aluguel e financiamento',
-      ]
-    },
-    {
-      title: '📒 Plano de Contas',
-      checks: [
-        'Plano de contas revisado e aprovado',
-        'Centros de custo definidos (se necessário)',
-        'Conta bancária cadastrada no sistema',
-        'Conciliação do saldo inicial realizada',
-      ]
-    },
-    {
-      title: '🔁 Rotina Contábil',
-      checks: [
-        'Rotina de envio de documentos acordada com cliente',
-        'Prazo de fechamento mensal definido',
-        'Relatórios que o cliente receberá definidos (DRE, Balanço)',
-        'Acesso ao sistema liberado para o cliente (se aplicável)',
-      ]
-    },
-    {
-      title: '✅ Responsável e Prazo',
-      isMeta: true,
-    }
-  ],
-  pessoal: [
-    {
-      title: '👤 Dados dos Funcionários',
-      checks: [
-        'Relação de funcionários ativos coletada',
-        'Fichas de registro entregues',
-        'CPF, PIS, CTPS de cada funcionário',
-        'Salários, funções e datas de admissão conferidos',
-        'Dependentes para IR informados',
-      ]
-    },
-    {
-      title: '📋 Obrigações',
-      checks: [
-        'Convenção Coletiva de Trabalho (CCT) identificada',
-        'Piso salarial verificado',
-        'eSocial — ambiente e série configurados',
-        'Acesso ao eSocial do empregador habilitado',
-        'FGTS — conta vinculada conferida',
-      ]
-    },
-    {
-      title: '💰 Folha de Pagamento',
-      checks: [
-        'Primeiro processamento de folha realizado',
-        'GPS / DARF gerados corretamente',
-        'Holerites conferidos com o cliente',
-        'Rotina de envio de ponto/variáveis definida',
-      ]
-    },
-    {
-      title: '✅ Responsável e Prazo',
-      isMeta: true,
-    }
-  ],
-  societario: [
-    {
-      title: '📑 Documentos Societários',
-      checks: [
-        'Contrato Social original / Estatuto recebido',
-        'Histórico de alterações societárias levantado',
-        'Quadro societário atualizado conferido',
-        'Livro de Atas / Registro verificado',
-      ]
-    },
-    {
-      title: '🏛️ Registros',
-      checks: [
-        'Registro na Junta Comercial conferido',
-        'Certidão de Breve Relato (Junta) obtida',
-        'Registro em cartório (se associação/ONG)',
-        'Licenças municipais e estaduais levantadas',
-      ]
-    },
-    {
-      title: '🔄 Pendências e Adequações',
-      checks: [
-        'Necessidade de alteração contratual avaliada',
-        'Capital social conferido',
-        'Administradores e poderes documentados',
-        'Pró-labore definido e documentado',
-      ]
-    },
-    {
-      title: '✅ Responsável e Prazo',
-      isMeta: true,
-    }
-  ],
-};
+// (checklists estão no HTML de cada departamento)
 
 // ══════════════════════════════════════════════
 //  ESTADO
 // ══════════════════════════════════════════════
 let currentClienteId = null;
 let currentDept = null;
-let currentStep = {};  // { fiscal: 0, contabil: 0, ... }
-let deptChecks = {};   // { fiscal: {0: true, ...}, ... }
+let deptChecks = {};   // { fiscal: { key: true/false }, ... }
 let deptMeta = {};     // { fiscal: { responsavel, prazo, obs, concluido }, ... }
 let historicoData = [];
 
@@ -805,116 +937,53 @@ async function salvarCliente() {
 // ══════════════════════════════════════════════
 function openDept(dept) {
   currentDept = dept;
-  if (currentStep[dept] === undefined) currentStep[dept] = 0;
-  renderDept(dept);
+  // Restaurar checks salvos em memória
+  if (deptChecks[dept]) {
+    Object.entries(deptChecks[dept]).forEach(([key, val]) => {
+      const el = document.querySelector(`.check-item[data-dept="${dept}"][data-key="${key}"]`);
+      if (el) el.classList.toggle('checked', !!val);
+    });
+  }
+  // Restaurar campos de texto
+  const meta = deptMeta[dept] || {};
+  const resp = document.getElementById(dept + '-responsavel');
+  const prazo = document.getElementById(dept + '-prazo');
+  const obs = document.getElementById(dept + '-obs');
+  if (resp) resp.value = meta.responsavel || '';
+  if (prazo) prazo.value = meta.prazo || '';
+  if (obs) obs.value = meta.obs || '';
   showScreen(dept);
 }
 
-function renderDept(dept) {
-  const steps = STEPS[dept];
-  const stepIdx = currentStep[dept] || 0;
-  const step = steps[stepIdx];
-  const total = steps.length;
-
-  document.getElementById('steps-label-' + dept).textContent = `${stepIdx + 1} / ${total}`;
-
-  const body = document.getElementById('body-' + dept);
-  if (step.isMeta) {
-    // Tela de meta (responsável, prazo, obs)
-    const meta = deptMeta[dept] || {};
-    body.innerHTML = `
-      <div class="steps-nav">${steps.map((s, i) => `<div class="step-dot ${i === stepIdx ? 'active' : (i < stepIdx ? 'done' : '')}" onclick="goToStep('${dept}',${i})">${i + 1}</div>`).join('')}</div>
-      <div class="step-card">
-        <div class="step-card-title">${step.title}</div>
-        <div class="meta-fields">
-          <div class="field">
-            <label>Responsável</label>
-            <input type="text" id="meta-resp-${dept}" placeholder="Nome do colaborador" value="${escapeAttr(meta.responsavel)}">
-          </div>
-          <div class="field">
-            <label>Prazo de conclusão</label>
-            <input type="date" id="meta-prazo-${dept}" value="${meta.prazo || ''}">
-          </div>
-          <div class="field">
-            <label>Observações / Pendências</label>
-            <textarea id="meta-obs-${dept}" placeholder="Anotações livres sobre este departamento...">${meta.obs || ''}</textarea>
-          </div>
-        </div>
-      </div>`;
-    document.getElementById('btn-next-' + dept).style.display = 'none';
-    document.getElementById('btn-done-' + dept).style.display = '';
-  } else {
-    // Tela de checklist
-    if (!deptChecks[dept]) deptChecks[dept] = {};
-    const checksHtml = step.checks.map((label, ci) => {
-      const key = stepIdx + '_' + ci;
-      const checked = deptChecks[dept][key] ? 'checked' : '';
-      return `<div class="check-item ${checked}" onclick="toggleCheck('${dept}','${key}',this)">
-        <div class="check-box"></div>
-        <div class="check-label">${label}</div>
-      </div>`;
-    }).join('');
-
-    body.innerHTML = `
-      <div class="steps-nav">${steps.map((s, i) => `<div class="step-dot ${i === stepIdx ? 'active' : (i < stepIdx ? 'done' : '')}" onclick="goToStep('${dept}',${i})">${i + 1}</div>`).join('')}</div>
-      <div class="step-card">
-        <div class="step-card-title">${step.title}</div>
-        <div class="checklist">${checksHtml}</div>
-      </div>`;
-    document.getElementById('btn-next-' + dept).style.display = '';
-    document.getElementById('btn-done-' + dept).style.display = 'none';
-  }
-
-  // Prev
-  document.getElementById('btn-prev-' + dept).style.display = stepIdx === 0 ? 'none' : '';
-}
-
-function toggleCheck(dept, key, el) {
+function toggleCheckEl(el) {
+  el.classList.toggle('checked');
+  const dept = el.dataset.dept;
+  const key = el.dataset.key;
   if (!deptChecks[dept]) deptChecks[dept] = {};
-  deptChecks[dept][key] = !deptChecks[dept][key];
-  el.classList.toggle('checked', deptChecks[dept][key]);
+  deptChecks[dept][key] = el.classList.contains('checked');
+  atualizarBarras();
 }
 
-function goToStep(dept, idx) {
-  salvarMetaLocal(dept);
-  currentStep[dept] = idx;
-  renderDept(dept);
-}
-
-function nextStep(dept) {
-  salvarMetaLocal(dept);
-  const steps = STEPS[dept];
-  if (currentStep[dept] < steps.length - 1) {
-    currentStep[dept]++;
-    renderDept(dept);
-  }
-}
-
-function prevStep(dept) {
-  salvarMetaLocal(dept);
-  if (currentStep[dept] > 0) {
-    currentStep[dept]--;
-    renderDept(dept);
-  }
-}
-
-function salvarMetaLocal(dept) {
-  const r = document.getElementById('meta-resp-' + dept);
-  const p = document.getElementById('meta-prazo-' + dept);
-  const o = document.getElementById('meta-obs-' + dept);
-  if (r || p || o) {
-    if (!deptMeta[dept]) deptMeta[dept] = {};
-    if (r) deptMeta[dept].responsavel = r.value;
-    if (p) deptMeta[dept].prazo = p.value;
-    if (o) deptMeta[dept].obs = o.value;
-  }
+function lerMetaLocal(dept) {
+  const resp = document.getElementById(dept + '-responsavel');
+  const prazo = document.getElementById(dept + '-prazo');
+  const obs = document.getElementById(dept + '-obs');
+  if (!deptMeta[dept]) deptMeta[dept] = {};
+  if (resp) deptMeta[dept].responsavel = resp.value;
+  if (prazo) deptMeta[dept].prazo = prazo.value;
+  if (obs) deptMeta[dept].obs = obs.value;
 }
 
 // ══════════════════════════════════════════════
 //  CONCLUIR DEPARTAMENTO
 // ══════════════════════════════════════════════
 async function concluirDept(dept) {
-  salvarMetaLocal(dept);
+  lerMetaLocal(dept);
+  // Ler todos os checks do HTML neste momento
+  document.querySelectorAll(`.check-item[data-dept="${dept}"]`).forEach(el => {
+    if (!deptChecks[dept]) deptChecks[dept] = {};
+    deptChecks[dept][el.dataset.key] = el.classList.contains('checked');
+  });
 
   if (!currentClienteId) {
     // Tenta salvar cliente automaticamente
@@ -961,14 +1030,10 @@ async function concluirDept(dept) {
 // ══════════════════════════════════════════════
 function atualizarBarras() {
   ['fiscal', 'contabil', 'pessoal', 'societario'].forEach(dept => {
-    const steps = STEPS[dept].filter(s => !s.isMeta);
-    let total = 0, done = 0;
-    steps.forEach((step, si) => {
-      step.checks.forEach((_, ci) => {
-        total++;
-        if (deptChecks[dept] && deptChecks[dept][si + '_' + ci]) done++;
-      });
-    });
+    // Conta os checks direto do DOM
+    const allChecks = document.querySelectorAll(`.check-item[data-dept="${dept}"]`);
+    const total = allChecks.length;
+    const done = Array.from(allChecks).filter(el => el.classList.contains('checked')).length;
     const pct = total > 0 ? Math.round(done / total * 100) : 0;
     document.getElementById('bar-' + dept).style.width = pct + '%';
 
@@ -1004,6 +1069,15 @@ function novoCliente() {
   currentStep = {};
   deptChecks = {};
   deptMeta = {};
+  // Limpar todos os checks do DOM
+  document.querySelectorAll('.check-item').forEach(el => el.classList.remove('checked'));
+  // Limpar campos de meta
+  ['fiscal','contabil','pessoal','societario'].forEach(dept => {
+    ['responsavel','prazo','obs'].forEach(campo => {
+      const el = document.getElementById(dept + '-' + campo);
+      if (el) el.value = '';
+    });
+  });
 
   document.getElementById('cnpj').value = '';
   document.getElementById('razao').value = '';
@@ -1121,13 +1195,19 @@ async function abrirCliente(id) {
   (data.grupos || []).forEach(g => addGrupo(g.cnpj, g.razao));
 
   (data.dept_dados || []).forEach(dd => {
-    deptChecks[dd.departamento] = dd.checks || {};
-    deptMeta[dd.departamento] = {
+    const dept = dd.departamento;
+    deptChecks[dept] = dd.checks || {};
+    deptMeta[dept] = {
       responsavel: dd.responsavel || '',
       prazo: dd.prazo || '',
       obs: dd.obs || '',
       concluido: dd.concluido || false,
     };
+    // Restaurar checks no DOM
+    Object.entries(deptChecks[dept]).forEach(([key, val]) => {
+      const el = document.querySelector(`.check-item[data-dept="${dept}"][data-key="${key}"]`);
+      if (el) el.classList.toggle('checked', !!val);
+    });
   });
 
   atualizarBarras();
