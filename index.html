@@ -242,6 +242,38 @@
   ::-webkit-scrollbar { width: 4px; height: 4px; }
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  /* ── IMPRESSÃO ── */
+  @media print {
+    body > * { display: none !important; }
+    #print-area { display: block !important; }
+  }
+  #print-area {
+    display: none;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: #111;
+    padding: 24px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  #print-area h1 { font-size: 20px; font-weight: 800; margin-bottom: 2px; color: #1a1a2e; }
+  #print-area .print-sub { font-size: 12px; color: #666; margin-bottom: 20px; }
+  #print-area .print-section { margin-bottom: 20px; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; }
+  #print-area .print-section-title { background: #f0f0f8; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 8px 12px; color: #444; border-bottom: 1px solid #ddd; }
+  #print-area .print-row { display: flex; border-bottom: 1px solid #eee; }
+  #print-area .print-row:last-child { border-bottom: none; }
+  #print-area .print-label { font-size: 11px; color: #666; padding: 7px 12px; width: 160px; flex-shrink: 0; font-weight: 600; }
+  #print-area .print-value { font-size: 12px; color: #111; padding: 7px 12px; flex: 1; }
+  #print-area .print-checks { padding: 10px 12px; }
+  #print-area .print-check { font-size: 12px; padding: 3px 0; display: flex; align-items: flex-start; gap: 6px; }
+  #print-area .print-check .ck { flex-shrink: 0; }
+  #print-area .print-obs { font-size: 12px; padding: 10px 12px; color: #333; white-space: pre-wrap; }
+  #print-area .print-dept-header { background: #1a1a2e; color: #fff; font-size: 13px; font-weight: 700; padding: 10px 12px; margin-top: 20px; border-radius: 6px 6px 0 0; }
+  #print-area .dept-fiscal .print-dept-header { background: #4f46e5; }
+  #print-area .dept-contabil .print-dept-header { background: #059669; }
+  #print-area .dept-pessoal .print-dept-header { background: #d97706; }
+  #print-area .dept-societario .print-dept-header { background: #dc2626; }
+  #print-area .print-footer { margin-top: 24px; font-size: 11px; color: #aaa; text-align: center; border-top: 1px solid #eee; padding-top: 12px; }
 </style>
 </head>
 <body>
@@ -376,7 +408,10 @@
       </div>
     </div>
 
-    <button class="btn-primary" onclick="salvarCliente()">💾 Salvar dados do cliente</button>
+    <div style="display:flex;gap:10px;margin-top:8px">
+      <button class="btn-primary" onclick="salvarCliente()" style="flex:2">💾 Salvar dados do cliente</button>
+      <button class="btn-primary" onclick="imprimirCliente()" id="btn-imprimir" style="flex:1;background:var(--surface2);border:1px solid var(--border);color:var(--text2)" title="Imprimir / Salvar PDF">🖨️ PDF</button>
+    </div>
   </div>
 
   <nav class="bottom-nav">
@@ -751,6 +786,7 @@
 </div>
 
 <div id="toast"></div>
+<div id="print-area"></div>
 
 <script>
 // ══════════════════════════════════════════════
@@ -1226,6 +1262,112 @@ async function excluirCliente(id) {
   if (currentClienteId === id) novoCliente();
   toast('✓ Cliente excluído', 'ok');
   carregarHistorico();
+}
+
+// ══════════════════════════════════════════════
+//  IMPRIMIR / PDF
+// ══════════════════════════════════════════════
+function imprimirCliente() {
+  const razao = document.getElementById('razao').value.trim();
+  const cnpj  = document.getElementById('cnpj').value.trim();
+  if (!razao && !cnpj) { toast('Salve o cliente antes de imprimir', 'err'); return; }
+
+  const row = (label, value) => value
+    ? `<div class="print-row"><div class="print-label">${label}</div><div class="print-value">${value}</div></div>`
+    : '';
+
+  const deptInfo = {
+    fiscal:     { label: '📋 Fiscal',     cls: 'dept-fiscal' },
+    contabil:   { label: '📊 Contábil',   cls: 'dept-contabil' },
+    pessoal:    { label: '👥 Pessoal',    cls: 'dept-pessoal' },
+    societario: { label: '🏢 Societário', cls: 'dept-societario' },
+  };
+
+  // Coleta checks do DOM por departamento
+  function checksHTML(dept) {
+    const items = document.querySelectorAll(`.check-item[data-dept="${dept}"]`);
+    if (!items.length) return '';
+    let html = '<div class="print-checks">';
+    items.forEach(el => {
+      const checked = el.classList.contains('checked');
+      const label = el.querySelector('.check-label strong')?.textContent || '';
+      html += `<div class="print-check"><span class="ck">${checked ? '☑' : '☐'}</span><span>${label}</span></div>`;
+    });
+    html += '</div>';
+    return html;
+  }
+
+  // Campos extras por departamento
+  const extraFields = {
+    fiscal: '',
+    contabil: [
+      row('Obrigações / Detalhes', document.getElementById('contabil-obrigacoes-desc')?.value),
+      row('Bancos', document.getElementById('contabil-bancos')?.value),
+      row('Faturamento médio', document.getElementById('contabil-faturamento')?.value),
+      row('Controle financeiro', document.getElementById('contabil-controle')?.value),
+      row('Veículos', document.getElementById('contabil-veiculos')?.value),
+      row('Terrenos', document.getElementById('contabil-terrenos')?.value),
+      row('Máquinas / Equip.', document.getElementById('contabil-maquinas')?.value),
+      row('Imóveis', document.getElementById('contabil-imoveis')?.value),
+    ].join(''),
+    pessoal: [
+      row('Qtd. CLT', document.getElementById('pessoal-qtd-func')?.value),
+      row('Qtd. sócios pró-labore', document.getElementById('pessoal-qtd-socios')?.value),
+      row('Sindicato / CCT', document.getElementById('pessoal-sindicato')?.value),
+    ].join(''),
+    societario: [
+      row('NIRE', document.getElementById('societario-nire')?.value),
+      row('Data de abertura', document.getElementById('societario-data-abertura')?.value),
+    ].join(''),
+  };
+
+  let deptsHTML = '';
+  Object.entries(deptInfo).forEach(([dept, info]) => {
+    const meta = deptMeta[dept] || {};
+    const concluido = meta.concluido ? ' ✓ Concluído' : '';
+    deptsHTML += `
+      <div class="print-section ${info.cls}" style="margin-top:20px">
+        <div class="print-dept-header">${info.label}${concluido}</div>
+        ${checksHTML(dept)}
+        ${extraFields[dept] ? `<div style="border-top:1px solid #eee">${extraFields[dept]}</div>` : ''}
+        <div style="border-top:1px solid #eee">
+          ${row('Responsável', meta.responsavel)}
+          ${row('Prazo', meta.prazo)}
+          ${meta.obs ? `<div class="print-row"><div class="print-label">Observações</div><div class="print-obs">${meta.obs}</div></div>` : ''}
+        </div>
+      </div>`;
+  });
+
+  const contatos = getContatos();
+  const contatosHTML = contatos.length
+    ? contatos.map(c => `<div class="print-row"><div class="print-label">${c.nome}</div><div class="print-value">${c.tel}</div></div>`).join('')
+    : '';
+
+  const dataAtual = new Date().toLocaleDateString('pt-BR');
+
+  document.getElementById('print-area').innerHTML = `
+    <h1>Fortec Serviços Contábeis</h1>
+    <div class="print-sub">Ficha de Implantação de Cliente — gerado em ${dataAtual}</div>
+
+    <div class="print-section">
+      <div class="print-section-title">Identificação</div>
+      ${row('Razão Social', razao)}
+      ${row('CNPJ', cnpj)}
+      ${row('Regime Tributário', document.getElementById('regime')?.value)}
+      ${row('Regime Anterior', document.getElementById('regime_anterior')?.value)}
+      ${row('Ramo de Atividade', document.getElementById('ramo')?.value)}
+      ${row('Estrutura Societária', document.getElementById('estrutura')?.value)}
+      ${row('IE', document.getElementById('ie')?.value)}
+      ${row('Data de Início', document.getElementById('data_inicio')?.value)}
+    </div>
+
+    ${contatosHTML ? `<div class="print-section"><div class="print-section-title">Contatos</div>${contatosHTML}</div>` : ''}
+
+    ${deptsHTML}
+
+    <div class="print-footer">Fortec Serviços Contábeis · ${dataAtual}</div>`;
+
+  window.print();
 }
 
 // ══════════════════════════════════════════════
